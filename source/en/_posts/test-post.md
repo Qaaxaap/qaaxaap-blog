@@ -9,7 +9,7 @@ lang: en
 alt_url: /zh/2025/12/11/测试贴/
 ---
 
-This post is for testing the various features of blog.qaaxaap.living
+This post is for testing the various features of qaaxaap.top
 <input type="checkbox" checked disabled> Avatar 
 <input type="checkbox" checked disabled> Name 
 <input type="checkbox" checked disabled> Posts 
