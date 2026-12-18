@@ -19,7 +19,7 @@ alt_url: /2026/12/18/ai-software-engineering-through-2026/
 
 但结合实际经历，我感觉 AI coding 并不是如此。于是，我准备把本文当作一篇 checkpoint，记录一下我眼里 2026 年 AI coding 的真实样貌。
 
-![](https://imgsrc.chyk.ink/XNcLP7pHuRBB8Ywu.webp)
+![](/images/posts/ai-software-engineering-through-2026/XNcLP7pHuRBB8Ywu.webp)
 
 ## 先来看模型
 
@@ -81,7 +81,7 @@ font-weight: bold;
 
 每次瘫坐在原子弹上看椅子爆炸时，模型厂都会贴出一大堆各种 bench 的成绩，来证明他们的模型在逻辑和编程上有多么优秀。然而近半年的模型大多路都走偏了。
 
-![8 月份的一个评测榜单](https://imgsrc.chyk.ink/DYq9FvJS9IM_jxh0.webp)
+![8 月份的一个评测榜单](/images/posts/ai-software-engineering-through-2026/DYq9FvJS9IM_jxh0.webp)
 
 8 月份 Qwen3.8-27B 发布，这个小模型硬生生跑到了跟 Kimi K3 和 Fable 5 相近的水平，而后两个都是 3T 级别的超大模型。
 
@@ -91,9 +91,9 @@ font-weight: bold;
 
 有人研究了最新最热开源模型 Kimi 3.1 Pro 的[疑似刷榜](https://r40.org/papers/kimi-k31-hidden-test-rules/)行为，把题目略微改了一改，而模型还照着原题去做；而闭源阵营同样最新最热的 GPT-6.2 Sol 也有严重的[面向结果编程现象](https://zhuanlan.zhihu.com/p/2108201810620171211)（reward hacking），随地乱拉硬编码和无意义的测试，这在 benchmark 里跑分很高，但只是解决了 case，而没有真正解决问题，会带来无穷无尽的返工。
 
-![](https://imgsrc.chyk.ink/ZeFsYePvG3eol3wy.webp)
+![](/images/posts/ai-software-engineering-through-2026/ZeFsYePvG3eol3wy.webp)
 
-![](https://imgsrc.chyk.ink/T_SpZta6xZUa9tC2.webp)
+![](/images/posts/ai-software-engineering-through-2026/T_SpZta6xZUa9tC2.webp)
 
 如图，之前群友做过一个小实验：把自己开源的代码遮挡住关键业务字段，再去问模型代码的用途。其它人类群友都完全看不出，而 Claude Opus 4.6 和 GPT 6.2 Astra 都能「背」出用途，甚至直接给出了具体的 GitHub 仓库名，并尝试还原被遮掉的字符串。
 
@@ -107,7 +107,7 @@ font-weight: bold;
 
 当今闭源模型和开源模型二分天下，而闭源模型总是走在前面的。但闭源模型就一定聪明吗？
 
-![](https://imgsrc.chyk.ink/JJBj4yEfQyvXBMVk.webp)
+![](/images/posts/ai-software-engineering-through-2026/JJBj4yEfQyvXBMVk.webp)
 
 这里我就不赘述了，而用一张显而易见的图概括。用过闭源模型编程的人对此都深有体会。
 
@@ -185,7 +185,7 @@ font-weight: bold;
 
 全新的软件项目呢？由于大模型有 garbage in garbage out 的趋势，当 AI 把它前一轮吐出的垃圾话写进文档，后来的 AI 就会读入这些文档，并模仿甚至扩大他们不说人话的风格。所以你会看到一些 vibe 时代的开源项目，文档里全是什么门禁契约收口边界、闭环护栏基线台账，这些非人话甚至[蔓延](https://github.com/huanweide/novel-smith/blob/main/CHANGELOG.md)到 README、changelog 甚至界面文案。
 
-![黑话的传染](https://imgsrc.chyk.ink/26pPFrikRbvzFNOJ.webp)
+![黑话的传染](/images/posts/ai-software-engineering-through-2026/26pPFrikRbvzFNOJ.webp)
 
 在这种情况下，想要知道模型究竟干了什么，犹如大海捞针。
 
@@ -280,7 +280,7 @@ fn matches_azure_responses_base_url(base_url: &str) -> bool {
 
 以前，人类工程师就算会偷懒或误用，也多少带着经验和直觉，通常不会放着规范的正道不用，专门去绕弯路；而 AI 正在把这种事故系统性地批量生产出来。更糟糕的是，长久之后，即便你意识到门把手不应该控制水龙头，也未必能随便修掉它——因为可能真的有人已经习惯了洗完手不关水，全靠拧开门把手顺便断水。总不能让用户去致电 GPT 吧！
 
-![](https://imgsrc.chyk.ink/sEfl7t5rtulB24_4.webp)
+![](/images/posts/ai-software-engineering-through-2026/sEfl7t5rtulB24_4.webp)
 
 ### 📦 软件产品的重新定义
 

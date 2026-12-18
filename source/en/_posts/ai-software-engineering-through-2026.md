@@ -20,7 +20,7 @@ To sum up AI and software engineering in 2026 in one sentence: "slumped in the c
 
 But from what I've actually experienced, AI coding doesn't feel like that. So I'll treat this post as a checkpoint, a record of what 2026's AI coding looks like in my eyes.
 
-![](https://imgsrc.chyk.ink/XNcLP7pHuRBB8Ywu.webp)
+![](/images/posts/ai-software-engineering-through-2026/XNcLP7pHuRBB8Ywu.webp)
 
 ## First, the models
 
@@ -82,7 +82,7 @@ Back to the earlier example. If we really required the model to follow the liter
 
 Every time we sit slumped on the bomb watching chairs explode, the labs paste a pile of benchmark scores proving how great their models are at logic and programming. But most models of the past half year have gone down the wrong road.
 
-![A benchmark leaderboard from August](https://imgsrc.chyk.ink/DYq9FvJS9IM_jxh0.webp)
+![A benchmark leaderboard from August](/images/posts/ai-software-engineering-through-2026/DYq9FvJS9IM_jxh0.webp)
 
 In August, Qwen3.8-27B came out, and this small model pushed right up to the level of Kimi K3 and Fable 5, both of which are 3T-class giant models.
 
@@ -92,9 +92,9 @@ Large-model training is starting to look like exam prep. The whole human educati
 
 Someone studied the [suspected leaderboard gaming](https://r40.org/papers/kimi-k31-hidden-test-rules/) of the hottest open model, Kimi 3.1 Pro: change the problem a little, and the model still answers the original question. On the closed side, the equally fresh GPT-6.2 Sol shows severe [reward hacking](https://zhuanlan.zhihu.com/p/2108201810620171211): hardcoding and meaningless tests scattered everywhere. It scores high on the benchmark, but only solves the case, not the problem, and leads to endless rework.
 
-![](https://imgsrc.chyk.ink/ZeFsYePvG3eol3wy.webp)
+![](/images/posts/ai-software-engineering-through-2026/ZeFsYePvG3eol3wy.webp)
 
-![](https://imgsrc.chyk.ink/T_SpZta6xZUa9tC2.webp)
+![](/images/posts/ai-software-engineering-through-2026/T_SpZta6xZUa9tC2.webp)
 
 As the images show, a friend in the group ran a small experiment: mask the key business fields in their open-source code, then ask a model what the code does. Other human friends in the group couldn't tell at all, while Claude Opus 4.6 and GPT 6.2 Astra both "recited" the purpose, even named the exact GitHub repository and tried to restore the masked strings.
 
@@ -108,7 +108,7 @@ What we really need is a model that generalizes well, helps humans solve problem
 
 Today closed and open models split the world, and the closed ones always lead. But are closed models necessarily smarter?
 
-![](https://imgsrc.chyk.ink/JJBj4yEfQyvXBMVk.webp)
+![](/images/posts/ai-software-engineering-through-2026/JJBj4yEfQyvXBMVk.webp)
 
 I won't elaborate; one obvious picture sums it up. Anyone who has coded with a closed model knows the feeling.
 
@@ -186,7 +186,7 @@ In an existing project, you may follow the "AI productivity" trend and throw the
 
 And a brand-new project? Since large models tend toward garbage in, garbage out, when AI writes the garbage from its previous round into docs, later AIs read those docs and imitate, even amplify, the non-human style. So you see vibe-era open-source projects whose docs are full of "gate contracts", "closure boundaries", "closed-loop guardrails", "baseline ledgers", and such non-language [spreading](https://github.com/huanweide/novel-smith/blob/main/CHANGELOG.md) into READMEs, changelogs, even UI copy.
 
-![The contagion of jargon](https://imgsrc.chyk.ink/26pPFrikRbvzFNOJ.webp)
+![The contagion of jargon](/images/posts/ai-software-engineering-through-2026/26pPFrikRbvzFNOJ.webp)
 
 In that situation, finding out what the model actually did is like fishing a needle out of the sea.
 
@@ -281,7 +281,7 @@ This is the "door handle incident" of the AI era, and what makes it different fr
 
 Human engineers, even when lazy or misusing something, carry some experience and intuition, and usually won't ignore the standard proper way just to take a detour. AI is mass-producing such accidents systematically. Worse, long after you realize the door handle shouldn't control the tap, you may not be able to just fix it, because some people may have actually grown used to not turning off the water after washing and relying on the door handle to cut it. You can't exactly tell users to phone GPT!
 
-![](https://imgsrc.chyk.ink/sEfl7t5rtulB24_4.webp)
+![](/images/posts/ai-software-engineering-through-2026/sEfl7t5rtulB24_4.webp)
 
 ### 📦 Redefining Software Products
 

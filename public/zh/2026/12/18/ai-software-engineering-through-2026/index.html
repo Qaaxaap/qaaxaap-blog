@@ -11,7 +11,7 @@
 </blockquote>
 <p>如果概括一下 2026 年的 AI + 软件工程，我会用一句话：「在椅子上眩晕瘫坐，仿佛看到原子弹爆炸」。每个月都有新旗舰模型发布，天天有人嚷嚷着程序员要被取代了，OPC、Loop Engineering 之类的概念也被 AI 圈内的人吹得玄乎其玄。</p>
 <p>但结合实际经历，我感觉 AI coding 并不是如此。于是，我准备把本文当作一篇 checkpoint，记录一下我眼里 2026 年 AI coding 的真实样貌。</p>
-<p><img src="https://imgsrc.chyk.ink/XNcLP7pHuRBB8Ywu.webp"></p>
+<p><img src="/zh/images/posts/ai-software-engineering-through-2026/XNcLP7pHuRBB8Ywu.webp"></p>
 <h2 id="先来看模型"><a href="#先来看模型" class="headerlink" title="先来看模型"></a>先来看模型</h2><p>每月都有新模型发布，而每发布一款模型，用户的椅子都会爆炸一次。然而事实真的是这样吗？</p>
 <h3 id="🗨️-指令遵循的悖论"><a href="#🗨️-指令遵循的悖论" class="headerlink" title="🗨️ 指令遵循的悖论"></a>🗨️ 指令遵循的悖论</h3><p>指令遵循能力是衡量模型好不好用、「跟不跟手」的重要指标。可是指令遵循和我们认为的「听话」有最本质的区别。</p>
 <p>举一个最简单的例子，当你对 AI 说「给我写一个登录网页，要有输入用户名、密码和登录按钮」时，AI 会在脑内翻译「输入框 -&gt; input，按钮 -&gt; button」，紧接着在页面上写一些 &lt;input&gt; 和 &lt;button&gt;，然后顺着某种思维定式给登录按钮设成全宽、密码框加上内容遮掩、然后画一个大卡片把它们都框住。这是最基本的隐含需求，现在的模型可以很聪明地完成。</p>
@@ -58,19 +58,19 @@ font-weight: bold;
 
 <p>回到之前的例子，如果我们真的要求模型严格遵循字面上的指令，那么它大可以给你三个毫无样式的 HTML 元素。从指令遵循的角度来看，它没有犯任何错误，但你大概率不会觉得它是好模型。而这就是「指令遵循」这个词有意思的地方：我们一边允许模型越过指令本身去分析其下隐含的需求，一边又用「不遵循指令」去指责模型对需求的错误理解。</p>
 <h3 id="📊-跑分与实战的割裂"><a href="#📊-跑分与实战的割裂" class="headerlink" title="📊 跑分与实战的割裂"></a>📊 跑分与实战的割裂</h3><p>每次瘫坐在原子弹上看椅子爆炸时，模型厂都会贴出一大堆各种 bench 的成绩，来证明他们的模型在逻辑和编程上有多么优秀。然而近半年的模型大多路都走偏了。</p>
-<p><img src="https://imgsrc.chyk.ink/DYq9FvJS9IM_jxh0.webp" alt="8 月份的一个评测榜单"></p>
+<p><img src="/zh/images/posts/ai-software-engineering-through-2026/DYq9FvJS9IM_jxh0.webp" alt="8 月份的一个评测榜单"></p>
 <p>8 月份 Qwen3.8-27B 发布，这个小模型硬生生跑到了跟 Kimi K3 和 Fable 5 相近的水平，而后两个都是 3T 级别的超大模型。</p>
 <p>那么，你愿意把你日常 coding 的模型从 Fable 5 换成一群 Qwen 27B 吗？众所周知 DeepSWE v1.1 这种评测的题库是开源的，所以这小家伙跑分如此之高的原因不言自明。</p>
 <p>当下大模型的训练越来越像一种应试教育。人类界的整套教育体系都是围绕着高考转的，研究题型、专项训练、反复刷题，学生的成绩越来越高，但由此也衍生出很多「做题区」的笑话。大模型刷题刷多了，自然也容易产生一系列的反噬，如不说人话、过拟合等。</p>
 <p>有人研究了最新最热开源模型 Kimi 3.1 Pro 的<a target="_blank" rel="noopener" href="https://r40.org/papers/kimi-k31-hidden-test-rules/">疑似刷榜</a>行为，把题目略微改了一改，而模型还照着原题去做；而闭源阵营同样最新最热的 GPT-6.2 Sol 也有严重的<a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/2108201810620171211">面向结果编程现象</a>（reward hacking），随地乱拉硬编码和无意义的测试，这在 benchmark 里跑分很高，但只是解决了 case，而没有真正解决问题，会带来无穷无尽的返工。</p>
-<p><img src="https://imgsrc.chyk.ink/ZeFsYePvG3eol3wy.webp"></p>
-<p><img src="https://imgsrc.chyk.ink/T_SpZta6xZUa9tC2.webp"></p>
+<p><img src="/zh/images/posts/ai-software-engineering-through-2026/ZeFsYePvG3eol3wy.webp"></p>
+<p><img src="/zh/images/posts/ai-software-engineering-through-2026/T_SpZta6xZUa9tC2.webp"></p>
 <p>如图，之前群友做过一个小实验：把自己开源的代码遮挡住关键业务字段，再去问模型代码的用途。其它人类群友都完全看不出，而 Claude Opus 4.6 和 GPT 6.2 Astra 都能「背」出用途，甚至直接给出了具体的 GitHub 仓库名，并尝试还原被遮掉的字符串。</p>
 <p>然而，那一小段代码是旧版的，早在几年前就被从仓库里删除了。</p>
 <p>这也是我对模型「跑分高」之意义的怀疑。开源代码既是模型学习编程的教材，又是衡量模型编程能力的考卷。我们很难保证每次分数被跑出新高，考察的都是模型举一反三、解决实际问题的能力，而不是它对过去见过的东西的记忆能力。如果所有问题都能在训练语料里找到现成的答案，那我们还需要这么强的智能做什么？</p>
 <p>我们真正需要的是泛化能力强、能帮助人类解决问题、「探索未至之境」的模型，而不是能逐字输出开源代码，甚至其中 bug 都原样背出的复读机。</p>
 <h3 id="💹-模型厂的产品迭代"><a href="#💹-模型厂的产品迭代" class="headerlink" title="💹 模型厂的产品迭代"></a>💹 模型厂的产品迭代</h3><p>当今闭源模型和开源模型二分天下，而闭源模型总是走在前面的。但闭源模型就一定聪明吗？</p>
-<p><img src="https://imgsrc.chyk.ink/JJBj4yEfQyvXBMVk.webp"></p>
+<p><img src="/zh/images/posts/ai-software-engineering-through-2026/JJBj4yEfQyvXBMVk.webp"></p>
 <p>这里我就不赘述了，而用一张显而易见的图概括。用过闭源模型编程的人对此都深有体会。</p>
 <p>此外，某一届模型可能用得特别爽，然后就因为模型厂产品迭代 KPI 的原因「被淘汰」了。 <del>#KeepOpus4.6 #Keep5.6Sol</del></p>
 <h3 id="💸-廉价智能时代的结束"><a href="#💸-廉价智能时代的结束" class="headerlink" title="💸 廉价智能时代的结束"></a>💸 廉价智能时代的结束</h3><p>有些人预言，未来 AI 将会成为像水电一样的基础设施，获得前沿智能的成本也将无限趋近于零。他们说：你觉得模型蠢？那么就去用 Fable 5.2。既然现在的 9B 小模型已经比当年的 GPT 3.5 聪明了，Fable 5.2 级别的智能，未来也势必会变得极其廉价。</p>
@@ -112,7 +112,7 @@ font-weight: bold;
 <p>看起来是两种相反的文风，最终却造成了相同的结果。AI 话通常缺乏信息层次感，不知道什么值得展开说，什么只需要一笔带过，导致你看 AI 输出会比看人类输出累得多。这导致从 AI 那里取回上下文变得格外艰难。</p>
 <p>在存量的软件项目中，你可能会随着「AI 提效」的大趋势，把旧有的项目文档、PR 和代码丢给 AI，美其名曰「蒸馏自己」，但 AI 吐出的、完全不说人话的汇报，会让你慢慢无法掌握后续的迭代轨迹。</p>
 <p>全新的软件项目呢？由于大模型有 garbage in garbage out 的趋势，当 AI 把它前一轮吐出的垃圾话写进文档，后来的 AI 就会读入这些文档，并模仿甚至扩大他们不说人话的风格。所以你会看到一些 vibe 时代的开源项目，文档里全是什么门禁契约收口边界、闭环护栏基线台账，这些非人话甚至<a target="_blank" rel="noopener" href="https://github.com/huanweide/novel-smith/blob/main/CHANGELOG.md">蔓延</a>到 README、changelog 甚至界面文案。</p>
-<p><img src="https://imgsrc.chyk.ink/26pPFrikRbvzFNOJ.webp" alt="黑话的传染"></p>
+<p><img src="/zh/images/posts/ai-software-engineering-through-2026/26pPFrikRbvzFNOJ.webp" alt="黑话的传染"></p>
 <p>在这种情况下，想要知道模型究竟干了什么，犹如大海捞针。</p>
 <h3 id="🧠-认知债务的建立"><a href="#🧠-认知债务的建立" class="headerlink" title="🧠 认知债务的建立"></a>🧠 认知债务的建立</h3><p>我还观察到一个很可怕的现象：经过「长程任务」专项训练后，现在的模型倾向于汇报自己完成了什么，而不会告诉你它在完成任务的过程中做出了哪些未经你确认的决策。</p>
 <p>还是那个登录网页的例子，如果 AI 自作主张地加上了渐变色和客服图标，你打开网页就能看到，然后大叫让它删掉就行了。可是当 AI 自作主张的对象变成了软件的架构、数据结构、模块之间的关系时，你又该如何发现呢？</p>
@@ -151,7 +151,7 @@ font-weight: bold;
 </ul>
 <p>这也是 AI 时代的「门把手事件」，和非 AI 时代单纯由海勒姆定律引发的工程事故不一样的地方。</p>
 <p>以前，人类工程师就算会偷懒或误用，也多少带着经验和直觉，通常不会放着规范的正道不用，专门去绕弯路；而 AI 正在把这种事故系统性地批量生产出来。更糟糕的是，长久之后，即便你意识到门把手不应该控制水龙头，也未必能随便修掉它——因为可能真的有人已经习惯了洗完手不关水，全靠拧开门把手顺便断水。总不能让用户去致电 GPT 吧！</p>
-<p><img src="https://imgsrc.chyk.ink/sEfl7t5rtulB24_4.webp"></p>
+<p><img src="/zh/images/posts/ai-software-engineering-through-2026/sEfl7t5rtulB24_4.webp"></p>
 <h3 id="📦-软件产品的重新定义"><a href="#📦-软件产品的重新定义" class="headerlink" title="📦 软件产品的重新定义"></a>📦 软件产品的重新定义</h3><p>不过，上面所讨论的问题之所以是问题，很大程度上是因为我们还需要继续维护这些软件。那如果软件本身就不需要维护呢？</p>
 <p>当代码变得足够廉价的时候，我们对于「软件产品」的看法可能也需要发生一些变化。</p>
 <br/>
